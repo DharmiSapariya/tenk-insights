@@ -1,0 +1,6 @@
+Tenk Insights | financial chatbot prototype
+Ask a question, type 'help' for examples, or 'quit' to exit.
+You: Bot: Microsoft's total revenue for FY2025 (fiscal year ended 2025-06-30) was $281,724 million ($281.72 billion). Source: https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm
+You: Bot: Tesla's net income decreased by 46.1% from FY2024 ($7,153 million ($7.15 billion)) to FY2025 ($3,855 million ($3.85 billion)). Source: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
+You: Bot: FY2025 Total revenue: Microsoft: $281,724 million ($281.72 billion); Apple: $416,161 million ($416.16 billion). Sources: https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm | https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+You: Bot: Goodbye.

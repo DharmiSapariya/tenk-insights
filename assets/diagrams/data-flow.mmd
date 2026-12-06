@@ -1,0 +1,8 @@
+flowchart LR
+    SEC[SEC Form 10-K] --> Extract[Manual extraction]
+    Extract --> CSV[data/financial_data.csv]
+    Extract --> XLSX[data/financial_data.xlsx]
+    CSV --> NB[Jupyter analysis]
+    CSV --> BOT[Rule-based chatbot]
+    NB --> INS[Trend notes and results]
+    BOT --> RESP[Answer with source URL]

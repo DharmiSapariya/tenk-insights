@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Question]) --> Normalize[Normalize words]
+    Normalize --> Find[Find company, year, metric]
+    Find --> Enough{Enough information?}
+    Enough -- No --> Ask[Ask for missing company or metric]
+    Enough -- Yes --> Intent{Lookup, growth, or compare?}
+    Intent --> Data[Fetch matching CSV row(s)]
+    Data --> Valid{Data available?}
+    Valid -- No --> Guide[Explain available fiscal years]
+    Valid -- Yes --> Answer[Return concise answer and SEC source]
+    Answer --> State[Remember company, year, metric]
+    State --> FollowUp([Ready for follow-up])
