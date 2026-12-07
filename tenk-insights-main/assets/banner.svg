@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Tenk Insights</title>
+  <desc id="d">Bars showing FY2025 total revenue for Apple, Microsoft and Tesla, drawn to scale from the project's dataset.</desc>
+  <rect width="1200" height="300" fill="#14253D"/>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="70" y="128" fill="#FFFFFF" font-size="64" font-weight="700" letter-spacing="-1">Tenk Insights</text>
+    <text x="72" y="174" fill="#C9D3E3" font-size="26">Annual-report figures, side by side.</text>
+    <text x="72" y="214" fill="#8394AD" font-size="17">Microsoft, Tesla and Apple, FY2023 to FY2025. Python, pandas and Streamlit.</text>
+    <line x1="780" y1="250" x2="1150" y2="250" stroke="#2B3E5C" stroke-width="2"/>
+        <rect x="800" y="80.0" width="84" height="170.0" rx="3" fill="#9AA3B2"/>
+    <rect x="918" y="134.9" width="84" height="115.1" rx="3" fill="#4F8FD8"/>
+    <rect x="1036" y="211.3" width="84" height="38.7" rx="3" fill="#D9604F"/>
+        <text x="842" y="70.0" text-anchor="middle" fill="#E6ECF5" font-size="16">$416B</text>
+    <text x="842" y="276" text-anchor="middle" fill="#B8C4D6" font-size="16">Apple</text>
+    <text x="960" y="124.9" text-anchor="middle" fill="#E6ECF5" font-size="16">$282B</text>
+    <text x="960" y="276" text-anchor="middle" fill="#B8C4D6" font-size="16">Microsoft</text>
+    <text x="1078" y="201.3" text-anchor="middle" fill="#E6ECF5" font-size="16">$95B</text>
+    <text x="1078" y="276" text-anchor="middle" fill="#B8C4D6" font-size="16">Tesla</text>
+    <text x="1150" y="30" text-anchor="end" fill="#6F819C" font-size="13">FY2025 total revenue, to scale</text>
+  </g>
+</svg>

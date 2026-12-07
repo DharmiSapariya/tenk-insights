@@ -1,0 +1,100 @@
+test_failed_answer_does_not_change_the_context (test_chatbot_cases.ContextTests.test_failed_answer_does_not_change_the_context) ... ok
+test_follow_up_with_new_company_keeps_measure_and_year (test_chatbot_cases.ContextTests.test_follow_up_with_new_company_keeps_measure_and_year) ... ok
+test_follow_up_with_new_year (test_chatbot_cases.ContextTests.test_follow_up_with_new_year) ... ok
+test_growth_follow_up_after_a_comparison_keeps_both_companies (test_chatbot_cases.ContextTests.test_growth_follow_up_after_a_comparison_keeps_both_companies) ... ok
+test_measure_follow_up_after_a_comparison (test_chatbot_cases.ContextTests.test_measure_follow_up_after_a_comparison) ... ok
+test_ranking_does_not_overwrite_the_remembered_company (test_chatbot_cases.ContextTests.test_ranking_does_not_overwrite_the_remembered_company) ... ok
+test_reset_clears_everything (test_chatbot_cases.ContextTests.test_reset_clears_everything) ... ok
+test_a_company_question_is_not_mistaken_for_a_definition (test_chatbot_cases.DefinitionTests.test_a_company_question_is_not_mistaken_for_a_definition) ... ok
+test_definition_has_no_figures (test_chatbot_cases.DefinitionTests.test_definition_has_no_figures) ... ok
+test_formula_questions (test_chatbot_cases.DefinitionTests.test_formula_questions) ... ok
+test_compound_growth (test_chatbot_cases.GrowthTests.test_compound_growth) ... ok
+test_growth_needs_a_prior_year (test_chatbot_cases.GrowthTests.test_growth_needs_a_prior_year) ... ok
+test_negative_baseline_is_not_given_a_percentage (test_chatbot_cases.GrowthTests.test_negative_baseline_is_not_given_a_percentage) ... ok
+test_ratio_change_is_reported_in_percentage_points (test_chatbot_cases.GrowthTests.test_ratio_change_is_reported_in_percentage_points) ... ok
+test_readme_growth_table_values (test_chatbot_cases.GrowthTests.test_readme_growth_table_values) ... ok
+test_span_across_two_years (test_chatbot_cases.GrowthTests.test_span_across_two_years) ... ok
+test_trend_lists_every_year (test_chatbot_cases.GrowthTests.test_trend_lists_every_year) ... ok
+test_zero_baseline_is_not_divided (test_chatbot_cases.GrowthTests.test_zero_baseline_is_not_divided) ... ok
+test_answers_include_the_fiscal_year_end_date (test_chatbot_cases.LookupAccuracyTests.test_answers_include_the_fiscal_year_end_date) ... ok
+test_every_amount_for_every_company_year_is_answered_exactly (test_chatbot_cases.LookupAccuracyTests.test_every_amount_for_every_company_year_is_answered_exactly) ... ok
+test_latest_and_last_year_mean_the_most_recent_fiscal_year (test_chatbot_cases.LookupAccuracyTests.test_latest_and_last_year_mean_the_most_recent_fiscal_year) ... ok
+test_possessive_and_punctuation_do_not_matter (test_chatbot_cases.LookupAccuracyTests.test_possessive_and_punctuation_do_not_matter) ... ok
+test_ticker_symbols_work (test_chatbot_cases.LookupAccuracyTests.test_ticker_symbols_work) ... ok
+test_two_digit_fiscal_year (test_chatbot_cases.LookupAccuracyTests.test_two_digit_fiscal_year) ... ok
+test_comparison_lists_every_source (test_chatbot_cases.MultiPartQuestionTests.test_comparison_lists_every_source) ... ok
+test_comparison_mentions_different_fiscal_year_ends (test_chatbot_cases.MultiPartQuestionTests.test_comparison_mentions_different_fiscal_year_ends) ... ok
+test_comparison_without_the_word_compare (test_chatbot_cases.MultiPartQuestionTests.test_comparison_without_the_word_compare) ... ok
+test_growth_comparison_names_both_companies (test_chatbot_cases.MultiPartQuestionTests.test_growth_comparison_names_both_companies) ... ok
+test_the_readme_question_is_answered (test_chatbot_cases.MultiPartQuestionTests.test_the_readme_question_is_answered) ... ok
+test_two_measures_for_one_company_answers_both (test_chatbot_cases.MultiPartQuestionTests.test_two_measures_for_one_company_answers_both) ... ok
+test_two_measures_two_companies_answers_both_measures (test_chatbot_cases.MultiPartQuestionTests.test_two_measures_two_companies_answers_both_measures) ... ok
+test_cash_conversion (test_chatbot_cases.RatioAndRankingTests.test_cash_conversion) ... ok
+test_fastest_growing_revenue (test_chatbot_cases.RatioAndRankingTests.test_fastest_growing_revenue) ... ok
+test_highest_revenue (test_chatbot_cases.RatioAndRankingTests.test_highest_revenue) ... ok
+test_lowest_profit_margin (test_chatbot_cases.RatioAndRankingTests.test_lowest_profit_margin) ... ok
+test_most_recent_is_a_year_not_a_ranking (test_chatbot_cases.RatioAndRankingTests.test_most_recent_is_a_year_not_a_ranking) ... ok
+test_profit_margin_is_a_ratio_not_net_income (test_chatbot_cases.RatioAndRankingTests.test_profit_margin_is_a_ratio_not_net_income) ... ok
+test_blank_cell_gives_a_clear_message_not_zero (test_chatbot_cases.RefusalAndErrorTests.test_blank_cell_gives_a_clear_message_not_zero) ... ok
+test_debt_is_not_silently_replaced_by_liabilities (test_chatbot_cases.RefusalAndErrorTests.test_debt_is_not_silently_replaced_by_liabilities) ... ok
+test_every_numeric_claim_in_an_answer_exists_in_the_data (test_chatbot_cases.RefusalAndErrorTests.test_every_numeric_claim_in_an_answer_exists_in_the_data)
+Any '$N million' in any answer must be a real figure from the CSV (guards against invented numbers). ... ok
+test_gibberish_and_empty_input (test_chatbot_cases.RefusalAndErrorTests.test_gibberish_and_empty_input) ... ok
+test_unknown_company_is_not_guessed (test_chatbot_cases.RefusalAndErrorTests.test_unknown_company_is_not_guessed) ... ok
+test_unknown_year_lists_available_years (test_chatbot_cases.RefusalAndErrorTests.test_unknown_year_lists_available_years) ... ok
+test_unsupported_measures_are_named (test_chatbot_cases.RefusalAndErrorTests.test_unsupported_measures_are_named) ... ok
+test_very_long_input_does_not_crash (test_chatbot_cases.RefusalAndErrorTests.test_very_long_input_does_not_crash) ... ok
+test_why_is_declined_even_with_no_context (test_chatbot_cases.RefusalAndErrorTests.test_why_is_declined_even_with_no_context) ... ok
+test_why_questions_are_declined_with_a_filing_link (test_chatbot_cases.RefusalAndErrorTests.test_why_questions_are_declined_with_a_filing_link) ... ok
+test_changing_the_year_to_the_first_year_drops_the_deltas (test_dashboard.DashboardTests.test_changing_the_year_to_the_first_year_drops_the_deltas) ... 2026-12-07 14:07:55.649 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_chat_answers_and_keeps_context (test_dashboard.DashboardTests.test_chat_answers_and_keeps_context) ... 2026-12-07 14:08:06.847 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_deselecting_every_company_shows_a_message_instead_of_crashing (test_dashboard.DashboardTests.test_deselecting_every_company_shows_a_message_instead_of_crashing) ... 2026-12-07 14:08:07.377 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_dollar_signs_are_escaped_in_chat (test_dashboard.DashboardTests.test_dollar_signs_are_escaped_in_chat) ... 2026-12-07 14:08:07.532 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_every_measure_renders (test_dashboard.DashboardTests.test_every_measure_renders) ... 2026-12-07 14:08:07.826 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_loads_without_errors (test_dashboard.DashboardTests.test_loads_without_errors) ... 2026-12-07 14:08:09.009 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_overview_cards_match_the_data (test_dashboard.DashboardTests.test_overview_cards_match_the_data) ... 2026-12-07 14:08:09.149 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_amount_change_is_a_percentage (test_finance.CalculationTests.test_amount_change_is_a_percentage) ... ok
+test_cagr (test_finance.CalculationTests.test_cagr) ... ok
+test_format_value (test_finance.CalculationTests.test_format_value) ... ok
+test_pct_change (test_finance.CalculationTests.test_pct_change) ... ok
+test_pct_change_refuses_meaningless_bases (test_finance.CalculationTests.test_pct_change_refuses_meaningless_bases) ... ok
+test_ratio_change_is_a_difference_not_a_percentage (test_finance.CalculationTests.test_ratio_change_is_a_difference_not_a_percentage) ... ok
+test_every_amount_is_present_and_positive (test_finance.DatasetIntegrityTests.test_every_amount_is_present_and_positive) ... ok
+test_every_row_links_to_an_sec_filing (test_finance.DatasetIntegrityTests.test_every_row_links_to_an_sec_filing) ... ok
+test_fiscal_year_end_date_matches_the_fiscal_year (test_finance.DatasetIntegrityTests.test_fiscal_year_end_date_matches_the_fiscal_year) ... ok
+test_net_income_is_below_revenue (test_finance.DatasetIntegrityTests.test_net_income_is_below_revenue) ... ok
+test_ratios_for_fy2025_match_the_published_results_table (test_finance.DatasetIntegrityTests.test_ratios_for_fy2025_match_the_published_results_table) ... ok
+test_three_companies_three_years_each (test_finance.DatasetIntegrityTests.test_three_companies_three_years_each) ... ok
+test_values_match_an_independent_read_of_the_csv (test_finance.DatasetIntegrityTests.test_values_match_an_independent_read_of_the_csv) ... ok
+test_bad_fiscal_year_reports_row_number (test_finance.LoaderTests.test_bad_fiscal_year_reports_row_number) ... ok
+test_blank_cell_becomes_none_not_zero (test_finance.LoaderTests.test_blank_cell_becomes_none_not_zero) ... ok
+test_duplicate_company_year_is_rejected (test_finance.LoaderTests.test_duplicate_company_year_is_rejected) ... ok
+test_empty_file_is_rejected (test_finance.LoaderTests.test_empty_file_is_rejected) ... ok
+test_missing_column_is_named (test_finance.LoaderTests.test_missing_column_is_named) ... ok
+test_non_numeric_value_reports_row_number (test_finance.LoaderTests.test_non_numeric_value_reports_row_number) ... ok
+test_real_dataset_loads_with_typed_values (test_finance.LoaderTests.test_real_dataset_loads_with_typed_values) ... ok
+test_thousands_separator_in_cell_is_accepted (test_finance.LoaderTests.test_thousands_separator_in_cell_is_accepted) ... ok
+test_company_comparison (test_financial_chatbot.FinancialChatbotTests.test_company_comparison) ... ok
+test_company_metric_lookup (test_financial_chatbot.FinancialChatbotTests.test_company_metric_lookup) ... ok
+test_contextual_follow_up (test_financial_chatbot.FinancialChatbotTests.test_contextual_follow_up) ... ok
+test_explicit_year_is_respected (test_financial_chatbot.FinancialChatbotTests.test_explicit_year_is_respected) ... ok
+test_growth_followup_respects_fiscal_year (test_financial_chatbot.FinancialChatbotTests.test_growth_followup_respects_fiscal_year) ... ok
+test_help (test_financial_chatbot.FinancialChatbotTests.test_help) ... ok
+test_missing_company_clarifies (test_financial_chatbot.FinancialChatbotTests.test_missing_company_clarifies) ... ok
+test_missing_measure_clarifies (test_financial_chatbot.FinancialChatbotTests.test_missing_measure_clarifies) ... ok
+test_reset_forgets_company (test_financial_chatbot.FinancialChatbotTests.test_reset_forgets_company) ... ok
+test_unrelated_question_after_lookup (test_financial_chatbot.FinancialChatbotTests.test_unrelated_question_after_lookup) ... ok
+test_unsupported_year_is_not_guessed (test_financial_chatbot.FinancialChatbotTests.test_unsupported_year_is_not_guessed) ... ok
+test_year_of_year_change (test_financial_chatbot.FinancialChatbotTests.test_year_of_year_change) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 13.704s
+
+OK

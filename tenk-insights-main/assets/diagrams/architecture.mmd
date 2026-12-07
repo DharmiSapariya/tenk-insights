@@ -1,0 +1,8 @@
+flowchart LR
+    F[SEC Form 10-K filings] --> C[(data/financial_data.csv)]
+    C --> M["finance.py<br/>load, validate, calculate"]
+    M --> B["financial_chatbot.py<br/>rule-based answers"]
+    M --> D["dashboard.py<br/>Streamlit charts"]
+    B --> D
+    B --> A["app.py<br/>command line"]
+    C --> N["notebook<br/>pandas analysis"]
