@@ -1,187 +1,101 @@
 # Tenk Insights
 
-### Financial data, made explorable
+**Explore three annual filings side by side, then ask a question about the numbers.** This project grew out of the BCG X GenAI Job Simulation on Forage. The first task was to extract and analyze financial statements. The second was to make the results accessible through a conversation. Both use the same nine company-year records.
 
-A small, source-linked financial analysis project and rule-based chatbot built as a hands-on capstone after completing the **BCG X GenAI Job Simulation on Forage**. It turns three years of Microsoft, Tesla, and Apple 10-K figures into repeatable pandas analysis and approachable conversational answers.
+**A question that motivated the analysis:** Did Apple's cash from operations rise with earnings in FY2025? Net income rose **19.5%**, while operating cash flow fell **5.7%**. Asking about each measure separately reveals a difference that a revenue-only summary would miss. The notebook shows both calculations and the chatbot gives the filing behind each answer.
 
-> **Prototype, not production advice.** This project uses a fixed nine-row dataset and deterministic Python rules. It does not call an LLM, connect to live markets, or provide investment recommendations.
+[Explore the executed notebook](notebooks/financial_analysis.ipynb) · [Browse the figures](data/financial_data.csv) · [Read the learning notes](docs/learning-notes.md)
 
----
+## Ask your first question
 
-## Start here
+From the project folder, run this with Python 3.10 or later. The chatbot uses the standard library and the included CSV.
 
-```bash
-python app.py
+```sh
+python3 app.py --ask "How did Tesla net income change in FY2025?"
 ```
 
-Example session:
+Tesla reported **$7,153 million** in FY2024 and **$3,855 million** in FY2025. The difference was **$3,298 million**, a **46.1% decrease** relative to FY2024. The CLI includes the SEC filing URL so the answer can be checked.
 
-```text
-Tenk Insights | financial chatbot prototype
-Ask a question, type 'help' for examples, or 'quit' to exit.
-You: How did Tesla net income change in 2025?
-Bot: Tesla's net income decreased by 46.1% from FY2024 ($7,153 million ($7.15 billion)) to FY2025 ($3,855 million ($3.86 billion)). Source: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
-You: And revenue?
-Bot: Tesla's total revenue for FY2025 (fiscal year ended 2025-12-31) was $94,827 million ($94.83 billion). Source: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
-You: quit
-Bot: Goodbye.
-```
+For a conversation, run `python3 app.py`. Try these questions in order.
 
-The second question demonstrates short-term context: the bot carries forward the last company and year. To start fresh, restart the process.
-
-## What's inside
-
-| Area | What you'll find |
+| Ask | What happens |
 |---|---|
-| [Financial dataset](data/financial_data.csv) | Clean CSV with nine company-year rows, fiscal year dates, and SEC filing links |
-| [Excel workbook](data/financial_data.xlsx) | Readable Task 1 workbook with source notes |
-| [Analysis notebook](notebooks/financial_analysis.ipynb) | Executed pandas analysis with saved tables and findings |
-| [Chatbot](financial_chatbot.py) | Rule-based lookups, comparisons, growth calculations, context, and clarification prompts |
-| [Learning notes](docs/learning-notes.md) | Concepts from extraction through conversational retrieval |
-| [Data methodology](docs/data-methodology.md) | Fields, units, period definitions, and source decisions |
-| [Chatbot design](docs/chatbot-design.md) | Intents, answer contract, context, and trust boundaries |
-| [Results](docs/results.md) | Trend observations and validation summary |
-| [SEC sources](docs/sec-sources.md) | Direct EDGAR filing register |
-| [Certificate](certificate/BCG-X-GenAI-Job-Simulation-Certificate.pdf) | Completion certificate, included at the end of this README |
+| What was Microsoft revenue in FY2024? | Retrieves $245,122 million and the June 30 reporting date. |
+| And growth? | Keeps Microsoft and FY2024, then compares revenue with FY2023. |
+| And operating cash flow? | Retrieves $118,548 million for the same company and year. |
+| Compare Apple and Microsoft revenue in FY2025 | Prints both amounts with their filing links. |
+| reset | Clears the session so the next question starts fresh. |
 
-## Run locally
+Type `help` for examples or `quit` to exit.
 
-Requires Python 3.10 or newer.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
-python app.py
-```
-
-Ask questions like:
-
-- `What was Microsoft's revenue in 2025?`
-- `How did Tesla net income change in 2025?`
-- `Compare Apple and Microsoft revenue in 2025`
-- `And operating cash flow?` (after a successful company question)
-- `help`
-
-Supported measures: revenue, net income, operating cash flow, total assets, and total liabilities. The bot can look up a single company-year, calculate a year-over-year change, compare two companies for one metric, and handle a small contextual follow-up.
-
-Run a custom CSV:
-
-```bash
-python app.py --data path/to/financial_data.csv
-```
-
-The input must use the project CSV's column names. The data is bundled, so no network access is needed for chatbot answers.
-
-## Analysis notebook
-
-Launch Jupyter from the repository root so the relative data path works:
-
-```bash
-jupyter notebook notebooks/financial_analysis.ipynb
-```
-
-The notebook includes saved outputs. It calculates year-over-year changes, two-year CAGR, latest-year profit margin, liabilities-to-assets ratio, and a compact comparison table. The summary distinguishes annual flows from year-end balance-sheet snapshots.
-
-## Test the project
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The captured run is saved in [results/test-results.txt](results/test-results.txt). The tests check metric lookup, year selection, growth arithmetic, comparisons, conversational context, help, and graceful handling of incomplete or unsupported questions.
-
-## How the pieces fit
+## From filing to answer
 
 ```mermaid
 flowchart LR
-    SEC[SEC 10-K filings] -->|manual extraction and cross-check| DATA[data/financial_data.csv]
-    DATA --> ANALYSIS[pandas notebook]
-    DATA --> BOT[rule-based chatbot]
-    USER[User question] --> PARSE[Recognize company, year, measure, intent]
-    PARSE --> BOT
-    BOT --> LOOKUP[Retrieve row or compare rows]
-    LOOKUP --> CALC[Format value or calculate YoY change]
-    CALC --> ANSWER[Answer with SEC source]
-    ANSWER --> CONTEXT[Remember successful company/year/measure]
-    CONTEXT -. follow-up .-> PARSE
+    A[SEC annual statements] --> B[Extract five measures and fiscal dates]
+    B --> C[Excel workbook]
+    B --> D[CSV with filing links]
+    D --> E[Pandas analysis]
+    D --> F[Python chatbot]
+    E --> G[Growth rates and margins]
+    F --> H[Answer and source]
 ```
 
-The full diagrams are also available in [`assets/diagrams`](assets/diagrams/).
+The [workbook](data/financial_data.xlsx) is for reading the extracted figures. The [CSV](data/financial_data.csv) is the input for both Python tools. Each row identifies the issuer, fiscal period, units and filing. The [source register](docs/sec-sources.md) explains which comparative statements cover each year.
 
-## Example findings
+## What changed in FY2025?
 
-For the supplied FY2023–FY2025 figures:
+| Company | Revenue growth | Net income growth | Operating cash flow growth |
+|---|---:|---:|---:|
+| Apple | +6.4% | +19.5% | −5.7% |
+| Microsoft | +14.9% | +15.5% | +14.9% |
+| Tesla | −2.9% | −46.1% | −1.2% |
 
-- **Microsoft:** revenue increased 14.9% in FY2025; net income increased 15.5%.
-- **Tesla:** revenue declined 2.9% in FY2025; net income declined 46.1%, while operating cash flow remained positive at $14.7B.
-- **Apple:** revenue increased 6.4% and net income increased 19.5% in FY2025; operating cash flow was $111.5B.
+Each percentage compares the company with its own FY2024. Microsoft's year ended in June, Apple's in September and Tesla's in December. The three columns also measure different things. Revenue records sales, net income reflects earnings after expenses and taxes, and operating cash flow measures cash generated by operations. [Analysis results](docs/results.md)
 
-These are descriptive comparisons, not explanations of cause or forecasts. Fiscal year ends differ (Microsoft in June, Tesla in December, Apple in September), so “FY2025” is not a shared calendar period. See [results and limitations](docs/results.md).
+## Three lessons from the simulation
 
-## Architecture at a glance
+1. **Keep the date beside the figure.** Revenue covers a period. Assets are measured on a date. The FY2025 balance sheet typically includes only two year-end columns, so checking FY2023 assets requires an earlier filing. [Extraction notes](docs/data-methodology.md)
+2. **Keep a missing baseline visible.** There is no FY2022 row. Giving FY2023 a growth rate of zero would pull the average toward zero. The notebook sorts by company and year, calculates changes within each company and averages the two observed changes. [Notebook](notebooks/financial_analysis.ipynb)
+3. **Keep context narrow.** “And growth?” needs a company, a measure and a year from the preceding answer. Using the latest year automatically would silently change a question about FY2024. The test suite includes this exchange. [Conversation design](docs/chatbot-design.md)
+
+## How a question gets answered
 
 ```mermaid
 flowchart TD
-    Q[Question] --> N[Normalize and match known phrases]
-    N --> F{Company, year, measure?}
-    F -- Missing --> C[Ask a clarification or show examples]
-    F -- Complete --> I{Lookup, growth, or comparison}
-    I --> R[Read bundled CSV]
-    R --> V{Requested rows available?}
-    V -- No --> G[Explain supported fiscal years]
-    V -- Yes --> S[Format answer and source link]
-    S --> M[Update in-memory conversation state]
+    Q[Question] --> P[Match company, metric and fiscal year]
+    P --> S[Resolve short follow-ups from session state]
+    S --> I{Supported request?}
+    I -->|Missing details| H[Ask for clarification]
+    I -->|Lookup| L[Read one financial record]
+    I -->|Annual change| Y[Read current and previous fiscal years]
+    I -->|Comparison| C[Read each named company]
+    L --> A[Format answer and cite filing]
+    Y --> A
+    C --> A
 ```
 
-## Project layout
+The rules cover revenue, net income, operating cash flow, assets and liabilities. The supported vocabulary is deliberately small. Use one measure per question and one company per growth calculation. Forecasts, stock prices and explanations of *why* a result changed are outside the dataset.
 
-```text
-tenk-insights/
-├── README.md
-├── app.py
-├── financial_chatbot.py
-├── data/
-│   ├── financial_data.csv
-│   └── financial_data.xlsx
-├── notebooks/financial_analysis.ipynb
-├── docs/                 # learning notes, methodology, design, results, sources
-├── assets/diagrams/      # Mermaid source diagrams
-├── tests/
-├── results/              # captured test output
-├── certificate/          # completion certificate
-└── .github/workflows/    # automated test workflow
+## Reproduce the work
+
+Run the chatbot checks from the repository root.
+
+```sh
+python3 -m unittest discover -s tests -v
 ```
 
-## Data and assumptions
+The [test log](results/test-results.txt) records the local run. The [demo transcript](results/demo-session.txt) shows the responses. To rerun the analysis, install its optional dependencies in a virtual environment.
 
-- Monetary values are **USD millions**. The chatbot also displays the equivalent in billions.
-- Revenue, net income, and operating cash flow are annual flows. Assets and liabilities are fiscal year-end balances.
-- Apple's filing labels revenue as net sales; the normalized dataset uses a common `total_revenue` field.
-- SEC source URLs and comparative period notes travel with every row.
-- The companies have different reporting calendars and business models. Compare trends within a company with care; treat cross-company comparisons as a broad orientation.
-- The data is static and intended for learning. No valuation, forecasting, or investment decision should rely on this prototype.
-
-For detailed explanations, start with [learning notes](docs/learning-notes.md), [methodology](docs/data-methodology.md), and [chatbot design](docs/chatbot-design.md).
-
-## One-line clone, install, test, and run
-
-```bash
-git clone https://github.com/DharmiSapariya/tenk-insights.git && cd tenk-insights && python -m pip install -r requirements.txt && python -m unittest discover -s tests -v && python app.py
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter notebook notebooks/financial_analysis.ipynb
 ```
-
-## Push it yourself
-
-This project is prepared locally; no changes have been pushed. After downloading the project ZIP, this single shell line clones your empty repository, unpacks the project into it, commits the files, and pushes the `main` branch. Replace the ZIP path with where your browser saved it:
-
-```bash
-git clone https://github.com/DharmiSapariya/tenk-insights.git && cd tenk-insights && unzip -o ~/Downloads/tenk-insights-project.zip -d . && git add . && git commit -m "Build BCG X financial insights chatbot" && git push -u origin main
-```
-
-Review the extracted files before running the command. The final `git push` is the only step that writes to GitHub.
 
 ## Certificate of completion
 
-This repository was prepared as a project following the BCG X GenAI Job Simulation. The certificate records completion of **Data extraction and initial analysis** and **Developing an AI-powered financial chatbot**.
+Dharmi Sandip Sapariya completed the **BCG X GenAI Job Simulation** on **December 6, 2026**. The certificate covers financial data extraction and initial analysis, followed by development of a financial chatbot. Select the certificate to open the original PDF.
 
-[Open the BCG X GenAI Job Simulation certificate](certificate/BCG-X-GenAI-Job-Simulation-Certificate.pdf)
+[![BCG X GenAI Job Simulation certificate of completion for Dharmi Sandip Sapariya](certificate/completion.png)](certificate/BCG-X-GenAI-Job-Simulation-Certificate.pdf)

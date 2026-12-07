@@ -55,16 +55,25 @@ def answer_query(query: str, records: list[dict], state: dict | None = None) -> 
     text = query.casefold().strip()
     if text in {"", "help", "?", "what can you do"}:
         return "I can look up revenue, net income, operating cash flow, assets, liabilities, year-over-year change, and two-company comparisons. " + EXAMPLES
+    if text == "reset":
+        state.clear()
+        return "Conversation cleared. " + EXAMPLES
+    if re.search(r"\b(forecast|predict|prediction|stock price|profit margin|gross profit|free cash flow)\b", text):
+        return "That question is outside the supported measures. " + EXAMPLES
     companies = _find_companies(text)
     metric = _find_metric(text) or state.get("metric")
-    year_match = re.search(r"\b(20\d{2})\b", text)
+    year_match = re.search(r"\b(?:fy\s*)?(20\d{2})\b", text)
     year = int(year_match.group(1)) if year_match else None
     is_growth = any(token in text for token in ("growth", "change", "changed", "grew", "increased", "decreased", "declined", "year over year", "year-over-year", "yoy", "last year"))
     is_comparison = any(token in text for token in ("compare", " versus ", " vs ", "between ")) and len(companies) > 1
+    if not (companies or year_match or _find_metric(text) or is_growth):
+        return "I couldn't match that question. " + EXAMPLES
+    if len(companies) > 1 and is_growth:
+        return "For growth, ask about one company at a time. " + EXAMPLES
     if not companies and state.get("company"):
         companies = [state["company"]]
     latest_year = max(int(r["fiscal_year"]) for r in records)
-    year = year if year is not None else (latest_year if is_growth else state.get("year", latest_year))
+    year = year if year is not None else state.get("year", latest_year)
     if not metric:
         return "Which measure do you mean: revenue, net income, operating cash flow, assets, or liabilities? " + EXAMPLES
     if is_comparison:
@@ -118,7 +127,11 @@ def run_cli(data_path: str | Path = DATA_PATH) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ask rule-based questions about the bundled financial dataset.")
     parser.add_argument("--data", type=Path, default=DATA_PATH, help="CSV path (defaults to data/financial_data.csv)")
+    parser.add_argument("--ask", metavar="QUESTION", help="Print one answer and exit")
     args = parser.parse_args()
+    if args.ask is not None:
+        print(answer_query(args.ask, load_records(args.data)))
+        return
     run_cli(args.data)
 
 if __name__ == "__main__":

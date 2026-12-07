@@ -44,6 +44,19 @@ class FinancialChatbotTests(unittest.TestCase):
     def test_unsupported_year_is_not_guessed(self):
         self.assertIn("Available fiscal years: 2023, 2024, 2025", self.ask("What was Apple's revenue in 2022?"))
 
+    def test_growth_followup_respects_fiscal_year(self):
+        self.ask("Microsoft revenue FY2024")
+        self.assertIn("15.7%", self.ask("And growth?"))
+
+    def test_unrelated_question_after_lookup(self):
+        self.ask("Apple revenue 2025")
+        self.assertIn("couldn't match", self.ask("Is it raining?"))
+
+    def test_reset_forgets_company(self):
+        self.ask("Tesla revenue 2024")
+        self.ask("reset")
+        self.assertIn("Which company", self.ask("Net income?"))
+
     def test_help(self):
         self.assertIn("Examples:", self.ask("help"))
 
