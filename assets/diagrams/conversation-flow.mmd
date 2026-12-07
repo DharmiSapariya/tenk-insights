@@ -1,12 +1,17 @@
 flowchart TD
-    Start([Question]) --> Normalize[Normalize words]
-    Normalize --> Find[Find company, year, metric]
-    Find --> Enough{Enough information?}
-    Enough -- No --> Ask[Ask for missing company or metric]
-    Enough -- Yes --> Intent{Lookup, growth, or compare?}
-    Intent --> Data[Fetch matching CSV row(s)]
-    Data --> Valid{Data available?}
-    Valid -- No --> Guide[Explain available fiscal years]
-    Valid -- Yes --> Answer[Return concise answer and SEC source]
-    Answer --> State[Remember company, year, metric]
-    State --> FollowUp([Ready for follow-up])
+    Start([Question]) --> Quick{Help, reset, or unsupported topic?}
+    Quick -- Yes --> Say[Reply with what the dataset covers]
+    Quick -- No --> Why{Asks why?}
+    Why -- Yes --> Link[Say it can't explain and link the filing]
+    Why -- No --> Find[Find companies, measures and years]
+    Find --> Def{Asks what a measure means?}
+    Def -- Yes --> Define[Return the definition]
+    Def -- No --> Context[Fill gaps from the last answer]
+    Context --> Enough{Company and measure known?}
+    Enough -- No --> Ask[Ask which company or measure]
+    Enough -- Yes --> Mode{Lookup, change, compare, rank, trend or CAGR?}
+    Mode --> Data[Read rows and calculate in finance.py]
+    Data --> Valid{Data available and base valid?}
+    Valid -- No --> Explain[Say what is missing, list available years]
+    Valid -- Yes --> Answer[Answer with filing links and fiscal-year note]
+    Answer --> State[Remember companies, year and measures]

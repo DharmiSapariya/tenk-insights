@@ -2,7 +2,11 @@ flowchart LR
     SEC[SEC Form 10-K] --> Extract[Manual extraction]
     Extract --> CSV[data/financial_data.csv]
     Extract --> XLSX[data/financial_data.xlsx]
+    CSV --> FIN[finance.py]
     CSV --> NB[Jupyter analysis]
-    CSV --> BOT[Rule-based chatbot]
+    FIN --> BOT[Rule-based chatbot]
+    FIN --> DASH[Streamlit dashboard]
+    BOT --> DASH
     NB --> INS[Trend notes and results]
     BOT --> RESP[Answer with source URL]
+    DASH --> VIEW[Charts, tables and source links]

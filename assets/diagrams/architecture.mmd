@@ -1,10 +1,8 @@
 flowchart LR
-    U[User question] --> P[Rule-based parser]
-    P --> I{Intent and fields found?}
-    I -- Missing --> C[Clarify or show examples]
-    I -- Complete --> R[Retrieve rows from CSV]
-    R --> F[Format value or calculate YoY]
-    F --> S[Add SEC filing source]
-    S --> A[Answer user]
-    A --> M[Update in-memory context]
-    M -. follow-up context .-> P
+    F[SEC Form 10-K filings] --> C[(data/financial_data.csv)]
+    C --> M["finance.py<br/>load, validate, calculate"]
+    M --> B["financial_chatbot.py<br/>rule-based answers"]
+    M --> D["dashboard.py<br/>Streamlit charts"]
+    B --> D
+    B --> A["app.py<br/>command line"]
+    C --> N["notebook<br/>pandas analysis"]

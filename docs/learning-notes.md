@@ -52,7 +52,7 @@ These are safer than silently picking a company, changing a year, or filling mis
 
 ## 7. NLP and machine learning boundary
 
-The prototype demonstrates deterministic retrieval, not broad natural-language understanding. It will not reliably understand synonyms, misspellings, multi-part analytical questions, or context that conflicts with the stored state. A production system could add an intent classifier or an LLM to parse queries, but it should still ground every numerical answer in a validated data retrieval layer and cite the source.
+The prototype demonstrates deterministic retrieval, not broad natural-language understanding. It will not reliably understand synonyms, misspellings, open-ended analytical questions, or context that conflicts with the stored state. A production system could add an intent classifier or an LLM to parse queries, but it should still ground every numerical answer in a validated data retrieval layer and cite the source.
 
 ## 8. Visual aids
 
